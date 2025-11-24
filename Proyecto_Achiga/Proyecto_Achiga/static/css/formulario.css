@@ -1,0 +1,112 @@
+/* GENERALES */
+
+body{
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.formulario {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    font-family: 'Share Tech Mono', Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.inputs{
+    padding: 20px;
+}
+
+.inputs label{
+    margin: 10px 0px 10px 0px;
+    font-size: 25px;
+}
+
+.radius{
+    margin: 10px 0px 10px 0px;
+    font-size: 20px;
+}
+
+
+
+/* CARTAS FORMULARIO */
+
+
+.card{
+    width: 200px;
+    height: 300px;
+    margin-top: 20px;
+    border: 0;
+    background-color: #99c9a6;
+}
+
+.card label{
+    display: block;
+    background-color: #e3362c;
+    color: #fff;
+    padding: 12px;
+    margin: 10px auto;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.card input{
+    display: none;
+}
+
+.cabecera{
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-right: 20px;
+    background-color: #99c9a6;
+}
+
+.titulo{
+    color: black;
+    font-size: 40px;
+    padding: 20px 0px 0px 0px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+
+
+
+
+
+@media screen and (max-width:991px){
+    .cabecera{
+        margin-bottom: 20px;
+    }
+    body{
+        height: 120vh;
+    }
+}
+
+@media screen and (max-width:576px){
+    .titulo{
+        font-size: 35px;
+    }
+    .inputs label{
+        font-size: 20px;
+    }
+    .radius{
+        font-size: 18px;
+    }
+}
+
+.footer{
+    display: none;
+}

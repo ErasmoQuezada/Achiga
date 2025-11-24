@@ -1,0 +1,77 @@
+{% extends "Achiga/index.html" %}
+{% load static %}
+{% block title %} Listado {% endblock %}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+
+{% block extra_css %}
+<link href='{% static "css/modal.css" %}' rel="stylesheet"> {% endblock extra_css %}
+
+{% block js %}
+<script src='{% static "js/modal3.js" %}'></script> {% endblock js %}
+
+{% block content_principal %}
+<section class="container">
+    <br><br><br><br><br><br>
+
+    <div class="row table-responsive-sm text-center">
+        <table class="table col align-self-center table table-danger table-striped">
+            <tr>
+                <th scope="col">Nombre </th>
+                <th scope="col">Imagen</th>
+                <th scope="col">Opciones</th>
+
+            </tr>
+            {% for r in publicidad %}
+            <tr>
+                <td>{{ r.Nombre }}</td>
+                <td>{{r.Imagen}}</td>
+
+                <td>
+                    {% if perms.AplicacionAchiga.change_publicidad %}
+                    <a class="btn btn-info btn-sm" href="{% url 'ModificarPubli' r.id %}">Modificar</a>
+                    {% endif %}
+                    {% if perms.AplicacionAchiga.delete_publicidad %}
+                    <a class="btn btn-danger btn-sm" onclick="eliminar_publicidad({{ r.id }})" href="#">Eliminar</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+           
+        </table>
+        {% if perms.AplicacionAchiga.add_publicidad %}
+        <div class="text-center">
+            <a href="#" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Agregar Publicidad</a>
+            
+        </div>
+        {% endif %}
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+            aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Seleccione tipo de publicidad</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <select class="form-select" multiple aria-label="Multiple select example" id="tipo_publicidad" name="tipo_publicidad">
+                            <option value="publicidad">Publicidad</option>
+
+                        </select>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-primary" onclick="agregarPublicidad()">Aceptar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br><br><br><br><br><br>
+</section>
+
+{% endblock %}

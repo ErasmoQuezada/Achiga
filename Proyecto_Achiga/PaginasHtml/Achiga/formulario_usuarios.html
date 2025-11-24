@@ -1,0 +1,99 @@
+{% extends "Achiga/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Favicons -->
+  <link href='{% static "images/favicon.png" %}' rel="icon">
+  <link href='{% static "images/apple-touch-icon.png" %}' rel="apple-touch-icon">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <title>
+    {% block title %} Formulario {% endblock %}
+  </title>
+
+
+  <!-- CSS Y JS -->
+  {% block extra_css %} <link href='{% static "css/formulario.css" %}' rel="stylesheet"> {% endblock extra_css %}
+  {% block js %} <script src='{% static "js/Formulario.js" %}'></script> {% endblock js %}
+</head>
+
+{% block content_principal %} 
+
+<body>
+  <section class="container">
+    <div class="row">
+      <!-- Cabecera -->
+      <div class="cabecera col-12 col-lg-3 d-flex text-center justify-content-center align-content-center">
+        <div class="card">
+          <p>Foto del usuario</p>
+          <img src="{% static 'images/perfiles/profile.png' %}" class="img-thumbnail rounded-circle" id="profile-pic" alt="Profile">
+          <label for="input-file">Subir Imagen</label>
+          <input type="file" accept="image/jpeg, image/png, image/jpg" id="input-file" onchange="changeImage()">
+        </div>
+      </div>
+  
+      <!-- Titulo -->
+      <div class="formulario col-12 col-lg-8">
+        <div class="row justify-content-evenly">
+          <div class="titulo col-12">
+            Formulario Usuarios
+          </div>
+        </div>
+  
+        <!-- Input Nombre y Apellido -->
+        <div class="inputs row">
+          <div class="col-6 col-lg-6">
+            <label for="Nombre">Nombre</label>
+            <input class="form-control" type="text" placeholder="Nombre" aria-label="Nombre">
+          </div>
+          <div class="col-6 col-md-6">
+            <label for="Apellido">Apellido</label>
+            <input class="form-control" type="text" placeholder="Apellido" aria-label="Apellido">
+          </div>
+        </div>
+  
+        <!-- Input Cargo y Rol -->
+        <div class="inputs row">
+          <div class="col-6 col-lg-6">
+            <label for="Cargo">Cargo</label>
+            <input class="form-control" type="text" placeholder="Cargo" aria-label="Cargo">
+          </div>
+          <div class="col-6 col-lg-6">
+            <label for="Rol">Rol</label>
+            <input class="form-control" type="text" placeholder="Rol" aria-label="Rol">
+          </div>
+        </div>
+  
+        <div class="radius-group row text-center">
+          <div class="radius col-6 col-lg-6">
+            <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1">
+            <label class="form-check-label" for="inlineRadio1">Usuarios Básico</label>
+          </div>
+          <div class="radius col-6 col-lg-6">
+            <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2">
+            <label class="form-check-label" for="inlineRadio2">Usuario DBA</label>
+          </div>      
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+
+{% endblock content_principal %} 
+
+</html>

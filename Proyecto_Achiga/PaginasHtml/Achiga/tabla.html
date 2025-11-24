@@ -1,0 +1,43 @@
+{% extends "Achiga/index.html" %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>
+    {% block title %} Tabla recetas {% endblock %}
+  </title>
+  {% block extra_css %}
+  <link rel="stylesheet" href='{% static "css/tabla.css" %}'> {% endblock extra_css %}
+  {% block js %} {% endblock js %}
+</head>
+
+{% block content_principal %}
+
+<body>
+  <section class="container d-flex justify-content-center">
+    <div class="row contenedor-tabla">
+      <table class="table col align-self-center">
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Contraseña</th>
+          </tr>
+        </thead>
+        {% for i in inicio_sesion %}
+        <tbody>
+          <tr>
+            <td scope="col">{{i.id}}</td>
+            <td scope="col">{{i.Usuario}}</td>
+            <td scope="col">{{i.Contraseña}}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</body>
+{% endblock content_principal %}
+
+</html>

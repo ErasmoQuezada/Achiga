@@ -1,0 +1,23 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+  
+section {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.contenedor-tabla{
+    width: 90%;
+}
+
+@media screen and (max-width:767px){
+    .contenedor-tabla{
+        margin-top: 100px;
+        margin-bottom: 100px;
+        height: 500px;
+    }
+}

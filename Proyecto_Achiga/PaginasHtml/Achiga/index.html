@@ -1,0 +1,560 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>
+    {% block title %} ACHIGA {% endblock %}
+  </title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href='{% static "images/favicon.png" %}' rel="icon">
+  <link href='{% static "images/apple-touch-icon.png" %}' rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Amatic+SC:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href='{% static "css/vendor/bootstrap/css/bootstrap.min.css" %}' rel="stylesheet">
+  <link href='{% static "css/vendor/bootstrap-icons/bootstrap-icons.css" %}' rel="stylesheet">
+  <link href='{% static "css/vendor/aos/aos.css" %}' rel="stylesheet">
+  <link href='{% static "css/vendor/glightbox/css/glightbox.min.css" %}' rel="stylesheet">
+  <link href='{% static "css/vendor/swiper/swiper-bundle.min.css" %}' rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link rel="stylesheet" href='{% static "css/main.css" %}'>
+
+  <!-- Alert -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  
+  {% block extra_css %}  {% endblock extra_css %}
+  {% block js %}  {% endblock js %}
+
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+
+
+
+  <nav class="navbar navbar-expand-lg bg-body-tertiary d-block fixed-top">
+    <div class="container-fluid">
+      <a href="{% url 'Principal' %}" class="logo d-flex align-items-center me-auto me-lg-0">
+        <img src='{% static "images/Achiga.png" %}' alt="">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'Principal' %}">Inicio</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              {% if user.is_authenticated %}
+                Tablas
+              {% else %}
+                Otros
+              {% endif %}
+            </a>
+          {% if user.is_authenticated %}
+            <ul class="dropdown-menu">
+              {% if perms.auth.add_user %}
+                <li><a class="dropdown-item" href="{% url 'Registro' %}">Registro</a></li>
+              {% endif %}
+              {% if perms.auth.view_user %}
+                <li><a class="dropdown-item" href="{% url 'ListarUsuarios' %}">Usuarios</a></li>
+              {% endif %}
+              {% if perms.AplicacionAchiga.view_recetas_postre %}
+                <li><a class="dropdown-item" href="{% url 'Listar' %}">Recetas</a></li>
+              {% endif %}
+              {% if perms.AplicacionAchiga.view_preparacion_postre %}
+                <li><a class="dropdown-item" href="{% url 'ListarPrepa' %}">Preparacion</a></li>
+              {% endif %}
+              {% if perms.AplicacionAchiga.view_ingredientes_postre %}
+                <li><a class="dropdown-item" href="{% url 'ListarIngred' %}">Ingredientes</a></li>
+              {% endif %}
+              {% if perms.AplicacionAchiga.view_publicidad %}
+                <li><a class="dropdown-item" href="{% url 'Publicidad' %}">Publicidad</a></li>
+              {% endif %}
+            </ul>
+          {% else %}
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#recetas-menu">Recetas</a></li>
+              <li><a class="dropdown-item" href="#chefs">Chefs</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#footer">Contactos</a></li>
+            </ul>
+          </li>
+          {% endif %}
+          {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link active" href="{% url 'logout' %}">Cerrar sesión</a>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link active" href="{% url 'login' %}">Iniciar sesión</a>
+          </li>
+          {% endif %}
+
+          {% if user.is_authenticated %}
+          <li>
+            <a class="nav-link active" href="#">@{{ user.username }}</a>
+          </li>
+          {% endif %}
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Busqueda" aria-label="Search">
+          <button class="btn btn-outline-success" type="submit">Buscar</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+{% block content_principal %} 
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="hero d-flex align-items-center section-bg">
+    <div class="container">
+      <div class="row justify-content-between gy-5">
+        <div class="col-lg-5 order-2 order-lg-1 d-flex flex-column justify-content-center align-items-center align-items-lg-start text-center text-lg-start">
+          <h2 data-aos="fade-up">Asociación Chilena de<br>Gastronomia</h2>
+          <p data-aos="fade-up" data-aos-delay="100">Asociación Chilena de Gastronomía, gremio integrado por restaurantes, fast food, servicio alimentación institucional y proveedores del sector Horeca.</p>
+          <div class="d-flex" data-aos="fade-up" data-aos-delay="200">
+            <a href="#menu-starters" class="btn-book-a-table">Busca tu receta favorita!</a>
+            <a href="https://www.youtube.com/watch?v=hmryLyg3_Ck&list=PL31BWEXSZ8w9a5-n8yksHERHvVfSoW15E" class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Ver Video</span></a>
+          </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2 text-center text-lg-start">
+          <img src= '{% static "images/hero-img.png" %}' class="img-fluid" alt="" data-aos="zoom-out" data-aos-delay="300">
+        </div>
+      </div>
+    </div>
+  </section><!-- End Hero Section -->
+
+  <main id="main">
+
+    <!-- ======= Menu Section ======= -->
+    <section id="menu" class="menu">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Nuestras recetas</h2>
+          <p>Revisa nuestras <span>Achiga recetas</span></p>
+        </div>
+
+        <ul class="nav nav-tabs d-flex justify-content-center" data-aos="fade-up" data-aos-delay="200">
+
+          <li class="nav-item">
+            <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#menu-starters">
+              <h4>Postres</h4>
+            </a>
+          </li><!-- End tab nav item -->
+
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-breakfast">
+              <h4>Desayuno</h4>
+            </a><!-- End tab nav item -->
+
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-lunch">
+              <h4>Almuerzo</h4>
+            </a>
+          </li><!-- End tab nav item -->
+
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-dinner">
+              <h4>Cena</h4>
+            </a>
+          </li><!-- End tab nav item -->
+
+        </ul>
+
+        <div class="tab-content" data-aos="fade-up" id="recetas-menu" data-aos-delay="300">
+
+          <div class="tab-pane fade active show" id="menu-starters">
+
+            <div class="tab-header text-center">
+              <p>Menu</p>
+              <h3>Postres</h3>
+            </div>
+
+            <div class="row gy-5">
+              {% for r in postre %}
+              <div class="col-lg-4 menu-item d-flex flex-column align-items-bottom ">
+                {% if r.Imagen %}
+                <a href="{% url 'RecetaPos' id=r.id %}" #class="glightbox"><img src="{{ r.Imagen.url }}" style="height: 100%; max-width: 400px; max-height: 430px;" class="menu-img img-fluid" alt="Postres"></a>
+                {% endif %}
+                <div class="d-flex flex-column align-items-center justify-content-center text-center" style="height: 100%;">
+                  <h4>{{r.Nombre}}</h4>
+                  <p class="ingredients">
+                    Chef: {{r.id_achiga}}
+                  </p>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+
+
+          </div><!-- End Starter Menu Content -->
+
+          <div class="tab-pane fade" id="menu-breakfast">
+
+            <div class="tab-header text-center">
+              <p>Menu</p>
+              <h3>Desayunos</h3>
+            </div>
+            <div class="row gy-5">
+              {% for r in desayuno %}
+              <div class="col-lg-4 menu-item d-flex flex-column align-items-bottom ">
+                {% if r.Imagen %}
+                <a href="{% url 'RecetaDes' id=r.id %}" #class="glightbox"><img src="{{ r.Imagen.url }}" style="height: 100%; max-width: 400px; max-height: 430px;" class="menu-img img-fluid" alt="Desayunos"></a>
+                {% endif %}
+                <div class="d-flex flex-column align-items-center justify-content-center text-center" style="height: 100%;">
+                  <h4>{{r.Nombre}}</h4>
+                  <p class="ingredients">
+                    Chef: {{r.id_achiga}}
+                  </p>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            
+          </div><!-- End Breakfast Menu Content -->
+
+          <div class="tab-pane fade" id="menu-lunch">
+
+            <div class="tab-header text-center">
+              <p>Menu</p>
+              <h3>Almuerzos</h3>
+            </div>
+
+            <div class="row gy-5">
+              {% for r in almuerzo %}
+              <div class="col-lg-4 menu-item d-flex flex-column align-items-bottom ">
+                {% if r.Imagen %}
+                <a href="{% url 'RecetaAlm' id=r.id %}" #class="glightbox"><img src="{{ r.Imagen.url }}" style="height: 100%; max-width: 400px; max-height: 430px;" class="menu-img img-fluid" alt="Almuerzos"></a>
+                {% endif %}
+                <div class="d-flex flex-column align-items-center justify-content-center text-center" style="height: 100%;">
+                  <h4>{{r.Nombre}}</h4>
+                  <p class="ingredients">
+                    Chef: {{r.id_achiga}}
+                  </p>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+
+          </div><!-- End Lunch Menu Content -->
+
+          <div class="tab-pane fade" id="menu-dinner">
+
+            <div class="tab-header text-center">
+              <p>Menu</p>
+              <h3>Cenas</h3>
+            </div>
+
+            <div class="row gy-5">
+              {% for r in cena %}
+              <div class="col-lg-4 menu-item d-flex flex-column align-items-bottom ">
+                {% if r.Imagen %}
+                <a href="{% url 'RecetaCen' id=r.id %}" #class="glightbox"><img src="{{ r.Imagen.url }}" style="height: 100%; max-width: 400px; max-height: 430px;" class="menu-img img-fluid" alt="Cenas"></a>
+                {% endif %}
+                <div class="d-flex flex-column align-items-center justify-content-center text-center" style="height: 100%;">
+                  <h4>{{r.Nombre}}</h4>
+                  <p class="ingredients">
+                    Chef: {{r.id_achiga}}
+                  </p>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+
+          </div><!-- End Dinner Menu Content -->
+
+        </div>
+
+      </div>
+    </section><!-- End Menu Section -->
+
+    <!-- ======= Testimonials Section ======= -->
+    <section id="testimonials" class="testimonials section-bg">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Testimonios</h2>
+          <p>Que están <span>Diciendo sobre nosotros</span></p>
+        </div>
+
+        <div class="slides-1 swiper" data-aos="fade-up" data-aos-delay="100">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        Los cabros son muy buenos!!!
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Saul Goodman</h3>
+                      <h4>Ceo &amp; Fundador</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src='{% static "images/testimonials/testimonials-1.jpg" %}' class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        Muy lica la comila, y muy buenas lecetas!
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Sara Wilsson</h3>
+                      <h4>Diseñador</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src='{% static "images/testimonials/testimonials-2.jpg" %}' class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        Muy buenas recetas, lista para el 18 con mi receta!
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>Jena Karlis</h3>
+                      <h4>Dueña de tienda</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src='{% static "images/testimonials/testimonials-3.jpg" %}' class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <div class="row gy-4 justify-content-center">
+                  <div class="col-lg-6">
+                    <div class="testimonial-content">
+                      <p>
+                        <i class="bi bi-quote quote-icon-left"></i>
+                        Muy buena pagina, excelente optimización, subanle el sueldo a los programadores.
+                        <i class="bi bi-quote quote-icon-right"></i>
+                      </p>
+                      <h3>John Larson</h3>
+                      <h4>Empresario</h4>
+                      <div class="stars">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-2 text-center">
+                    <img src='{% static "images/testimonials/testimonials-4.jpg" %}' class="img-fluid testimonial-img" alt="">
+                  </div>
+                </div>
+              </div>
+            </div><!-- End testimonial item -->
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+      </div>
+    </section><!-- End Testimonials Section -->
+
+    <!-- ======= Chefs Section ======= -->
+    <section id="chefs" class="chefs section-bg">
+      <div class="container" data-aos="fade-up">
+
+        <div class="section-header">
+          <h2>Chefs</h2>
+          <p>Nuestros <span>Chefs</span> Profesionales</p>
+        </div>
+
+        <div class="row gy-4">
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+            <div class="chef-member">
+              <div class="member-img">
+                <img src='{% static "images/chefs/chefs-1.jpg" %}' class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>Walter White</h4>
+                <span>Master Chef</span>
+                <p>La cocina es mi pasión, en especial cuando se trata de cocinar cristales</p>
+              </div>
+            </div>
+          </div><!-- End Chefs Member -->
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+            <div class="chef-member">
+              <div class="member-img">
+                <img src='{% static "images/chefs/chefs-2.jpg" %}' class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>Sarah Jhonson</h4>
+                <span>Practicante</span>
+                <p>En lo que mas me manejo es el las pastas, me encantan las pastas!</p>
+              </div>
+            </div>
+          </div><!-- End Chefs Member -->
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="300">
+            <div class="chef-member">
+              <div class="member-img">
+                <img src='{% static "images/chefs/chefs-3.jpg" %}' class="img-fluid" alt="">
+                <div class="social">
+                  <a href=""><i class="bi bi-twitter"></i></a>
+                  <a href=""><i class="bi bi-facebook"></i></a>
+                  <a href=""><i class="bi bi-instagram"></i></a>
+                  <a href=""><i class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+              <div class="member-info">
+                <h4>William Anderson</h4>
+                <span>Cocinero</span>
+                <p>Nada mejor que un tapapecho, me encantan las carnes rojas!</p>
+              </div>
+            </div>
+          </div><!-- End Chefs Member -->
+
+        </div>
+
+      </div>
+    </section><!-- End Chefs Section -->
+
+
+  </main><!-- End #main -->
+  
+{% endblock content_principal %}
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer" class="footer">
+
+    <div class="container">
+      <div class="row gy-3">
+        <div class="col-lg-3 col-md-6 d-flex">
+          <i class="bi bi-geo-alt icon"></i>
+          <div>
+            <h4>Dirección</h4>
+            <p>
+              Calle falsa #332 <br>
+              Santiago - Chile<br>
+            </p>
+          </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6 footer-links d-flex">
+          <i class="bi bi-telephone icon"></i>
+          <div>
+            <h4>Contactos</h4>
+            <p>
+              <strong>Celular:</strong> +569 98887742<br>
+              <strong>Mail:</strong> ACHIGA@example.com<br>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 footer-links d-flex">
+          <i class="bi bi-clock icon"></i>
+          <div>
+            <h4>Pagina 24/7</h4>
+            <p>
+              Pagina en constante actualización.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 footer-links" id="footer">
+          <h4>Siguenos</h4>
+          <div class="social-links d-flex">
+            <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="copyright">
+        &copy; Copyright <strong><span>ACHIGA</span></strong>. Todos los derechos reservados.
+      </div>
+    </div>
+
+  </footer><!-- End Footer -->
+  <!-- End Footer -->
+  <a href="#" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src='{% static "css/vendor/bootstrap/js/bootstrap.bundle.min.js" %}'></script>
+  <script src='{% static "css/vendor/aos/aos.js" %}'></script>
+  <script src='{% static "css/vendor/glightbox/js/glightbox.min.js" %}'></script>
+  <script src='{% static "css/vendor/purecounter/purecounter_vanilla.js" %}'></script>
+  <script src='{% static "css/vendor/swiper/swiper-bundle.min.js" %}'></script>
+  <script src='{% static "css/vendor/php-email-form/validate.js" %}'></script>
+
+  <!-- Template Main JS File -->
+  <script src='{% static "js/main.js" %}'></script>
+
+</body>
+</html>
